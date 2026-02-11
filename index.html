@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AETHER Sentinel HUD</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hud-bg"></div>
+
+    <main class="layout">
+      <header class="hero panel">
+        <p class="eyebrow">AETHER / PHASE 1 → PHASE 2</p>
+        <h1>Sentinel Mission Control</h1>
+        <p class="subtitle">
+          Sovereign mesh command surface with local-first memory and initial WebRTC handshake probe.
+        </p>
+        <div class="hero-meta">
+          <span id="uptime">UPTIME 00:00:00</span>
+          <span id="stateVersion">STATE REV 0</span>
+          <span id="handshakeStatus">HANDSHAKE OFFLINE</span>
+          <span id="remoteStatus">REMOTE OFFLINE</span>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="panel card">
+          <h2>Mesh Readiness</h2>
+          <p class="metric" id="readiness">87%</p>
+          <p class="hint">Synthetic confidence score for launch gating.</p>
+        </article>
+
+        <article class="panel card">
+          <h2>Active Nodes</h2>
+          <p class="metric" id="nodes">48</p>
+          <p class="hint">Projected peers available for sync in current sector.</p>
+        </article>
+
+        <article class="panel card">
+          <h2>Replication Factor</h2>
+          <p class="metric" id="replication">3.0x</p>
+          <p class="hint">Shard redundancy target for resilient persistence.</p>
+        </article>
+      </section>
+
+      <section class="panel console">
+        <div class="console-head">
+          <h2>Operator Notes</h2>
+          <button id="saveButton" type="button">Commit to IndexedDB</button>
+        </div>
+        <label class="field-label" for="notes">Mission Log / Operator Notes</label>
+        <textarea
+          id="notes"
+          rows="8"
+          placeholder="Write strategic notes, launch checklists, or mesh diagnostics..."
+        ></textarea>
+        <p class="hint" id="saveStatus" aria-live="polite">No local revision yet.</p>
+      </section>
+
+      <section class="panel console">
+        <div class="console-head">
+          <h2>Phase 2 Handshake Probe</h2>
+          <button id="handshakeButton" type="button">Run Local WebRTC Self-Test</button>
+        </div>
+        <p class="hint">
+          Runs an in-browser offer/answer + data-channel handshake between two local peer connections to validate protocol readiness.
+        </p>
+        <pre id="handshakeLog" class="log" aria-live="polite">Awaiting probe...</pre>
+      </section>
+
+      <section class="panel console">
+        <div class="console-head">
+          <h2>Phase 2 Relay Handshake</h2>
+          <button id="connectRemoteButton" type="button">Connect Peer Session</button>
+        </div>
+        <div class="inline-grid">
+          <div>
+            <label class="field-label" for="signalUrl">Signal URL</label>
+            <input id="signalUrl" type="text" value="ws://localhost:8787" />
+          </div>
+          <div>
+            <label class="field-label" for="roomId">Room ID</label>
+            <input id="roomId" type="text" value="alpha" />
+          </div>
+          <div>
+            <label class="field-label" for="role">Role</label>
+            <select id="role">
+              <option value="host">Host</option>
+              <option value="join">Join</option>
+            </select>
+          </div>
+          <div class="inline-action">
+            <button id="sendPingButton" type="button" disabled>Send Data Ping</button>
+          </div>
+        </div>
+        <p class="hint">Open this page in two tabs: one Host, one Join. Use the same Room ID.</p>
+        <pre id="remoteLog" class="log" aria-live="polite">Awaiting remote session...</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

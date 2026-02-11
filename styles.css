@@ -1,0 +1,238 @@
+:root {
+  --bg: #050505;
+  --panel: rgba(12, 12, 12, 0.66);
+  --line: rgba(0, 255, 255, 0.22);
+  --accent: #00ffff;
+  --text: #e7fefe;
+  --muted: #96b7b7;
+  --danger: #ff7d7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.hud-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(0, 255, 255, 0.24), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(0, 255, 255, 0.13), transparent 30%),
+    linear-gradient(transparent 95%, rgba(0, 255, 255, 0.07));
+}
+
+.layout {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 255, 0.08) inset,
+    0 0 24px rgba(0, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+.hero {
+  padding: 24px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: "Fira Code", monospace;
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: #b9d4d4;
+  max-width: 72ch;
+}
+
+.hero-meta {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-meta span {
+  border: 1px solid rgba(0, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  padding: 18px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #bce7e7;
+}
+
+.metric {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(0, 255, 255, 0.35);
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.console {
+  padding: 18px;
+}
+
+.console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.field-label {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b8dddd;
+}
+
+.inline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.inline-action {
+  display: flex;
+  align-items: end;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid rgba(0, 255, 255, 0.21);
+  border-radius: 8px;
+  background: #060909;
+  color: #d7f6f6;
+  padding: 10px;
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+}
+
+button {
+  border: 1px solid rgba(0, 255, 255, 0.45);
+  background: #081314;
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  box-shadow: 0 0 16px rgba(0, 255, 255, 0.2);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(0, 255, 255, 0.8);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.2);
+}
+
+textarea {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid rgba(0, 255, 255, 0.21);
+  border-radius: 10px;
+  background: #060909;
+  color: #d7f6f6;
+  padding: 12px;
+  resize: vertical;
+  font-family: "Fira Code", monospace;
+  font-size: 14px;
+}
+
+.log {
+  margin-top: 12px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: #060909;
+  border-radius: 10px;
+  padding: 12px;
+  color: #c3f0f0;
+  min-height: 96px;
+  overflow-x: auto;
+  font-family: "Fira Code", monospace;
+  white-space: pre-wrap;
+}
+
+.hint.error {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .console-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .inline-grid {
+    grid-template-columns: 1fr;
+  }
+}
